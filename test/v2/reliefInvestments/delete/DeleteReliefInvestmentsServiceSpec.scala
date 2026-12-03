@@ -22,7 +22,6 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v2.reliefInvestments.delete.def1.Def1_DeleteReliefInvestmentsRequestData
 import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -34,7 +33,7 @@ class DeleteReliefInvestmentsServiceSpec extends UnitSpec {
   val validTaxYear: String           = "2019-20"
   implicit val correlationId: String = "X-123"
 
-  val requestData: DeleteReliefInvestmentsRequestData = Def1_DeleteReliefInvestmentsRequestData(Nino(validNino), TaxYear.fromMtd(validTaxYear))
+  val requestData: DeleteReliefInvestmentsRequestData = DeleteReliefInvestmentsRequestData(Nino(validNino), TaxYear.fromMtd(validTaxYear))
 
   trait Test extends MockDeleteReliefInvestmentsConnector {
     implicit val hc: HeaderCarrier              = HeaderCarrier()

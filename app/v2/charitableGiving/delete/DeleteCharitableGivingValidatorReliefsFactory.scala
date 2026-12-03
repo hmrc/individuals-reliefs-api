@@ -17,7 +17,6 @@
 package v2.charitableGiving.delete
 
 import api.controllers.validators.Validator
-import v2.charitableGiving.delete.def1.Def1_DeleteCharitableGivingReliefsValidator
 import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import javax.inject.Singleton
@@ -27,7 +26,7 @@ class DeleteCharitableGivingValidatorReliefsFactory {
 
   def validator(nino: String, taxYear: String): Validator[DeleteCharitableGivingTaxReliefsRequestData] =
     taxYear match {
-      case _ => new Def1_DeleteCharitableGivingReliefsValidator(nino, taxYear)
+      case _ => new DeleteCharitableGivingReliefsValidator(nino, taxYear)
     }
 
 }

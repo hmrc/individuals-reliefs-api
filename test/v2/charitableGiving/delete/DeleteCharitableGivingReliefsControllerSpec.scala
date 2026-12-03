@@ -26,7 +26,7 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v2.charitableGiving.delete.model.request.Def1_DeleteCharitableGivingTaxReliefsRequestData
+import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -40,7 +40,7 @@ class DeleteCharitableGivingReliefsControllerSpec
     with MockAppConfig {
 
   private val taxYear     = "2019-20"
-  private val requestData = Def1_DeleteCharitableGivingTaxReliefsRequestData(parsedNino, TaxYear.fromMtd(taxYear))
+  private val requestData = DeleteCharitableGivingTaxReliefsRequestData(parsedNino, TaxYear.fromMtd(taxYear))
 
   "handleRequest" should {
     "return a successful response with status 204 (No Content)" when {

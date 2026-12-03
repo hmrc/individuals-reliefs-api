@@ -18,7 +18,4 @@ package v3.reliefInvestments.delete.model
 
 import api.models.domain.{Nino, TaxYear}
 
-trait DeleteReliefInvestmentsRequestData {
-  def nino: Nino
-  def taxYear: TaxYear
-}
+case class DeleteReliefInvestmentsRequestData(nino: Nino, taxYear: TaxYear)

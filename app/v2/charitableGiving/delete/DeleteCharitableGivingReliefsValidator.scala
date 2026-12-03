@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v2.charitableGiving.delete.def1
+package v2.charitableGiving.delete
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveDetailedTaxYear, ResolveNino}
@@ -22,16 +22,16 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple2Semigroupal
-import v2.charitableGiving.delete.model.request.{Def1_DeleteCharitableGivingTaxReliefsRequestData, DeleteCharitableGivingTaxReliefsRequestData}
+import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
-class Def1_DeleteCharitableGivingReliefsValidator(nino: String, taxYear: String) extends Validator[DeleteCharitableGivingTaxReliefsRequestData] {
+class DeleteCharitableGivingReliefsValidator(nino: String, taxYear: String) extends Validator[DeleteCharitableGivingTaxReliefsRequestData] {
 
   private val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = TaxYear.fromMtd("2017-18"))
 
-  def validate: Validated[Seq[MtdError], Def1_DeleteCharitableGivingTaxReliefsRequestData] =
+  def validate: Validated[Seq[MtdError], DeleteCharitableGivingTaxReliefsRequestData] =
     (
       ResolveNino(nino),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_DeleteCharitableGivingTaxReliefsRequestData.apply)
+    ).mapN(DeleteCharitableGivingTaxReliefsRequestData.apply)
 
 }

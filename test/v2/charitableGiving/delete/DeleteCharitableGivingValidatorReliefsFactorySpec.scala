@@ -19,7 +19,7 @@ package v2.charitableGiving.delete
 import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import api.utils.UnitSpec
-import v2.charitableGiving.delete.model.request.{Def1_DeleteCharitableGivingTaxReliefsRequestData, DeleteCharitableGivingTaxReliefsRequestData}
+import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 class DeleteCharitableGivingValidatorReliefsFactorySpec extends UnitSpec {
   private implicit val correlationId: String = "1234"
@@ -37,7 +37,7 @@ class DeleteCharitableGivingValidatorReliefsFactorySpec extends UnitSpec {
     "return no errors" when {
       "a valid request is supplied" in {
         val result: Either[ErrorWrapper, DeleteCharitableGivingTaxReliefsRequestData] = validator(validNino, validTaxYear).validateAndWrapResult()
-        result shouldBe Right(Def1_DeleteCharitableGivingTaxReliefsRequestData(parsedNino, parsedTaxYear))
+        result shouldBe Right(DeleteCharitableGivingTaxReliefsRequestData(parsedNino, parsedTaxYear))
       }
     }
 

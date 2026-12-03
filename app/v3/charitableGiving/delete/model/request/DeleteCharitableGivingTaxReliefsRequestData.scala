@@ -18,6 +18,4 @@ package v3.charitableGiving.delete.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-sealed trait DeleteCharitableGivingTaxReliefsRequestData
-
-case class Def1_DeleteCharitableGivingTaxReliefsRequestData(nino: Nino, taxYear: TaxYear) extends DeleteCharitableGivingTaxReliefsRequestData
+case class DeleteCharitableGivingTaxReliefsRequestData(nino: Nino, taxYear: TaxYear)
