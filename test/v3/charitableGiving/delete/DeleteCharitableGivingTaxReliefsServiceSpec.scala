@@ -22,7 +22,7 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v3.charitableGiving.delete.model.request.Def1_DeleteCharitableGivingTaxReliefsRequestData
+import v3.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -92,8 +92,8 @@ class DeleteCharitableGivingTaxReliefsServiceSpec extends UnitSpec {
     val validNino    = "AA123456A"
     val validTaxYear = "2019-20"
 
-    protected val requestData: Def1_DeleteCharitableGivingTaxReliefsRequestData =
-      Def1_DeleteCharitableGivingTaxReliefsRequestData(Nino(validNino), TaxYear.fromMtd(validTaxYear))
+    protected val requestData: DeleteCharitableGivingTaxReliefsRequestData =
+      DeleteCharitableGivingTaxReliefsRequestData(Nino(validNino), TaxYear.fromMtd(validTaxYear))
 
     protected val service = new DeleteCharitableGivingTaxReliefsService(
       connector = mockConnector

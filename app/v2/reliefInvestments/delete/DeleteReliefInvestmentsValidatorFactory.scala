@@ -17,8 +17,6 @@
 package v2.reliefInvestments.delete
 
 import api.controllers.validators.Validator
-import v2.reliefInvestments.delete.DeleteReliefInvestmentsSchema.Def1
-import v2.reliefInvestments.delete.def1.Def1_DeleteReliefInvestmentsValidator
 import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
 import javax.inject.Singleton
@@ -27,12 +25,7 @@ import javax.inject.Singleton
 class DeleteReliefInvestmentsValidatorFactory {
 
   def validator(nino: String, taxYear: String): Validator[DeleteReliefInvestmentsRequestData] = {
-
-    val schema = DeleteReliefInvestmentsSchema.schemaFor(Some(taxYear))
-
-    schema match {
-      case Def1 => new Def1_DeleteReliefInvestmentsValidator(nino, taxYear)
-    }
+    new DeleteReliefInvestmentsValidator(nino, taxYear)
   }
 
 }

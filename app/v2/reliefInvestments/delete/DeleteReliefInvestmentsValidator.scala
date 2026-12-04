@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2024 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v3.charitableGiving.delete.def1
+package v2.reliefInvestments.delete
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveDetailedTaxYear, ResolveNino}
@@ -22,16 +22,19 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple2Semigroupal
-import v3.charitableGiving.delete.model.request.{Def1_DeleteCharitableGivingTaxReliefsRequestData, DeleteCharitableGivingTaxReliefsRequestData}
+import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
-class Def1_DeleteCharitableGivingReliefsValidator(nino: String, taxYear: String) extends Validator[DeleteCharitableGivingTaxReliefsRequestData] {
+import javax.inject.Singleton
 
-  private val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = TaxYear.fromMtd("2017-18"))
+@Singleton
+class DeleteReliefInvestmentsValidator(nino: String, taxYear: String) extends Validator[DeleteReliefInvestmentsRequestData] {
 
-  def validate: Validated[Seq[MtdError], Def1_DeleteCharitableGivingTaxReliefsRequestData] =
+  private val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = TaxYear.fromMtd("2020-21"))
+
+  override def validate: Validated[Seq[MtdError], DeleteReliefInvestmentsRequestData] =
     (
       ResolveNino(nino),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_DeleteCharitableGivingTaxReliefsRequestData.apply)
+    ).mapN(DeleteReliefInvestmentsRequestData.apply)
 
 }

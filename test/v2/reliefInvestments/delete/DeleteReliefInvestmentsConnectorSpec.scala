@@ -20,7 +20,6 @@ import api.connectors.ConnectorSpec
 import api.models.domain.{Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v2.reliefInvestments.delete.def1.Def1_DeleteReliefInvestmentsRequestData
 import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
 import scala.concurrent.Future
@@ -38,7 +37,7 @@ class DeleteReliefInvestmentsConnectorSpec extends ConnectorSpec {
 
     def taxYear: TaxYear
 
-    val request: DeleteReliefInvestmentsRequestData = Def1_DeleteReliefInvestmentsRequestData(Nino(nino), taxYear)
+    val request: DeleteReliefInvestmentsRequestData = DeleteReliefInvestmentsRequestData(Nino(nino), taxYear)
   }
 
   "delete" should {

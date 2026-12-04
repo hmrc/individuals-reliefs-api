@@ -22,7 +22,7 @@ import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.libs.json.JsObject
 import uk.gov.hmrc.http.StringContextOps
-import v3.charitableGiving.delete.model.request.Def1_DeleteCharitableGivingTaxReliefsRequestData
+import v3.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import scala.concurrent.Future
 
@@ -49,7 +49,7 @@ class DeleteCharitableGivingReliefConnectorSpec extends ConnectorSpec {
           )
             .returns(Future.successful(expectedOutcome))
 
-          val request = Def1_DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2019-20"))
+          val request = DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2019-20"))
           val result  = await(connector.delete(request))
 
           result shouldBe expectedOutcome
@@ -69,7 +69,7 @@ class DeleteCharitableGivingReliefConnectorSpec extends ConnectorSpec {
           )
             .returns(Future.successful(expectedOutcome))
 
-          val request = Def1_DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2019-20"))
+          val request = DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2019-20"))
           val result  = await(connector.delete(request))
 
           result shouldBe expectedOutcome
@@ -89,7 +89,7 @@ class DeleteCharitableGivingReliefConnectorSpec extends ConnectorSpec {
           )
             .returns(Future.successful(expectedOutcome))
 
-          val request = Def1_DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2023-24"))
+          val request = DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2023-24"))
           val result  = await(connector.delete(request))
 
           result shouldBe expectedOutcome
@@ -104,7 +104,7 @@ class DeleteCharitableGivingReliefConnectorSpec extends ConnectorSpec {
           willDelete(url = url"$baseUrl/income-tax/23-24/$nino/income-source/charity/annual")
             .returns(Future.successful(expectedOutcome))
 
-          val request = Def1_DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2023-24"))
+          val request = DeleteCharitableGivingTaxReliefsRequestData(Nino(nino), TaxYear.fromMtd("2023-24"))
           val result  = await(connector.delete(request))
 
           result shouldBe expectedOutcome

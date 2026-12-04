@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2025 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package v2.reliefInvestments.delete.def1
+package v3.reliefInvestments.delete
 
 import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import api.utils.UnitSpec
-import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
+import v3.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
-class Def1_DeleteReliefInvestmentsValidatorSpec extends UnitSpec {
+class DeleteReliefInvestmentsValidatorSpec extends UnitSpec {
   private implicit val correlationId: String = "1234"
   private val validNino                      = "AA123456A"
   private val validTaxYear                   = "2021-22"
@@ -29,13 +29,13 @@ class Def1_DeleteReliefInvestmentsValidatorSpec extends UnitSpec {
   private val parsedNino    = Nino(validNino)
   private val parsedTaxYear = TaxYear.fromMtd(validTaxYear)
 
-  private def validator(nino: String, taxYear: String) = new Def1_DeleteReliefInvestmentsValidator(nino, taxYear)
+  private def validator(nino: String, taxYear: String) = new DeleteReliefInvestmentsValidator(nino, taxYear)
 
   "running a validation" should {
     "return no errors" when {
       "a valid request is supplied" in {
         val result: Either[ErrorWrapper, DeleteReliefInvestmentsRequestData] = validator(validNino, validTaxYear).validateAndWrapResult()
-        result shouldBe Right(Def1_DeleteReliefInvestmentsRequestData(parsedNino, parsedTaxYear))
+        result shouldBe Right(DeleteReliefInvestmentsRequestData(parsedNino, parsedTaxYear))
       }
     }
 

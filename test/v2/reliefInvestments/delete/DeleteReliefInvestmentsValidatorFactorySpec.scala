@@ -18,7 +18,6 @@ package v2.reliefInvestments.delete
 
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
-import v2.reliefInvestments.delete.def1.Def1_DeleteReliefInvestmentsValidator
 import v2.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
 class DeleteReliefInvestmentsValidatorFactorySpec extends UnitSpec {
@@ -30,16 +29,16 @@ class DeleteReliefInvestmentsValidatorFactorySpec extends UnitSpec {
   private val validatorFactory = new DeleteReliefInvestmentsValidatorFactory
 
   "validator" should {
-    "return the Def1 validator" when {
+    "return the DeleteReliefInvestmentsValidator" when {
       "given a valid request" in {
         val result: Validator[DeleteReliefInvestmentsRequestData] = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteReliefInvestmentsValidator]
+        result shouldBe a[DeleteReliefInvestmentsValidator]
 
       }
 
       "given an invalid taxYear" in {
         val result: Validator[DeleteReliefInvestmentsRequestData] = validatorFactory.validator(validNino, invalidTaxYear)
-        result shouldBe a[Def1_DeleteReliefInvestmentsValidator]
+        result shouldBe a[DeleteReliefInvestmentsValidator]
 
       }
     }

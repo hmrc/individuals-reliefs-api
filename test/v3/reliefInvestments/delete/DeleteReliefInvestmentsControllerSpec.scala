@@ -26,7 +26,7 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v3.reliefInvestments.delete.def1.Def1_DeleteReliefInvestmentsRequestData
+import v3.reliefInvestments.delete.model.DeleteReliefInvestmentsRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -40,7 +40,7 @@ class DeleteReliefInvestmentsControllerSpec
     with MockAppConfig {
 
   private val taxYear     = "2019-20"
-  private val requestData = Def1_DeleteReliefInvestmentsRequestData(parsedNino, TaxYear.fromMtd(taxYear))
+  private val requestData = DeleteReliefInvestmentsRequestData(parsedNino, TaxYear.fromMtd(taxYear))
 
   "handleRequest" should {
     "return a successful response with status 204 (No Content)" when {

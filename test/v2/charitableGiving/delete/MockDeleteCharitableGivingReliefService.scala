@@ -22,7 +22,7 @@ import api.models.outcomes.ResponseWrapper
 import org.scalamock.handlers.CallHandler
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.TestSuite
-import v2.charitableGiving.delete.model.request.Def1_DeleteCharitableGivingTaxReliefsRequestData
+import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -32,10 +32,10 @@ trait MockDeleteCharitableGivingReliefService extends TestSuite with MockFactory
 
   object MockDeleteService {
 
-    def delete(requestData: Def1_DeleteCharitableGivingTaxReliefsRequestData): CallHandler[Future[Either[ErrorWrapper, ResponseWrapper[Unit]]]] = {
+    def delete(requestData: DeleteCharitableGivingTaxReliefsRequestData): CallHandler[Future[Either[ErrorWrapper, ResponseWrapper[Unit]]]] = {
       (
         mockDeleteCharitableGivingReliefService
-          .delete(_: Def1_DeleteCharitableGivingTaxReliefsRequestData)(
+          .delete(_: DeleteCharitableGivingTaxReliefsRequestData)(
             _: RequestContext,
             _: ExecutionContext
           )

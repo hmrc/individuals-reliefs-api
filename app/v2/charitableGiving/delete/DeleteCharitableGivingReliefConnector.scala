@@ -25,7 +25,7 @@ import config.ReliefsFeatureSwitches
 import play.api.libs.json.JsObject
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v2.charitableGiving.delete.model.request.{Def1_DeleteCharitableGivingTaxReliefsRequestData, DeleteCharitableGivingTaxReliefsRequestData}
+import v2.charitableGiving.delete.model.request.DeleteCharitableGivingTaxReliefsRequestData
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -53,12 +53,8 @@ class DeleteCharitableGivingReliefConnector @Inject() (val http: HttpClientV2, v
       hc: HeaderCarrier,
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[Unit]] = {
-
-    request match {
-      case def1: Def1_DeleteCharitableGivingTaxReliefsRequestData =>
-        import def1.*
-        completeRequest(nino, taxYear)
-    }
+    import request.*
+    completeRequest(nino, taxYear)
   }
 
 }
