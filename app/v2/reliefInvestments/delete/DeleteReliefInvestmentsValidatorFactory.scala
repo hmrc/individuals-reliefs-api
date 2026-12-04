@@ -25,9 +25,7 @@ import javax.inject.Singleton
 class DeleteReliefInvestmentsValidatorFactory {
 
   def validator(nino: String, taxYear: String): Validator[DeleteReliefInvestmentsRequestData] = {
-    taxYear match {
-      case _ => new DeleteReliefInvestmentsValidator(nino, taxYear)
-    }
+    new DeleteReliefInvestmentsValidator(nino, taxYear)
   }
 
 }

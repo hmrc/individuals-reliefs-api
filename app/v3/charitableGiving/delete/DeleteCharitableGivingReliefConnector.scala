@@ -53,12 +53,8 @@ class DeleteCharitableGivingReliefConnector @Inject() (val http: HttpClientV2, v
       hc: HeaderCarrier,
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[Unit]] = {
-
-    request match {
-      case def1: DeleteCharitableGivingTaxReliefsRequestData =>
-        import def1.*
-        completeRequest(nino, taxYear)
-    }
+    import request.*
+    completeRequest(nino, taxYear)
   }
 
 }
