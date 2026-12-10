@@ -17,9 +17,9 @@
 package v2.reliefInvestments.retrieve
 
 import api.config.AppConfig
+import api.connectors.*
 import api.connectors.DownstreamUri.{HipUri, IfsUri}
 import api.connectors.httpparsers.StandardDownstreamHttpParser.*
-import api.connectors.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
 import v2.reliefInvestments.retrieve.model.request.RetrieveReliefInvestmentsRequestData

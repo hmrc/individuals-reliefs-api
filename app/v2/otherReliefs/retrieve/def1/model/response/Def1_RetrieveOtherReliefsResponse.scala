@@ -17,8 +17,8 @@
 package v2.otherReliefs.retrieve.def1.model.response
 
 import api.models.domain.Timestamp
-import play.api.libs.json.*
 import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 import v2.otherReliefs.retrieve.model.response.RetrieveOtherReliefsResponse
 
 case class Def1_RetrieveOtherReliefsResponse(
