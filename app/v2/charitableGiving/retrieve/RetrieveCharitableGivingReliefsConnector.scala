@@ -17,8 +17,8 @@
 package v2.charitableGiving.retrieve
 
 import api.config.AppConfig
-import api.connectors.DownstreamUri.*
 import api.connectors.*
+import api.connectors.DownstreamUri.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
 import v2.charitableGiving.retrieve.model.request.RetrieveCharitableGivingReliefsRequestData

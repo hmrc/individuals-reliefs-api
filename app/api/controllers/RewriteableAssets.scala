@@ -24,8 +24,8 @@ import play.utils.{InvalidUriEncodingException, Resources}
 import java.io.*
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
-import scala.util.control.NonFatal
 import scala.util.*
+import scala.util.control.NonFatal
 
 trait Rewriter {
   def apply(path: String, filename: String, contents: String): String
