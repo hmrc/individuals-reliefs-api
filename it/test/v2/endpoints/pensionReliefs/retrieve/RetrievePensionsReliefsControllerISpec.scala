@@ -44,6 +44,7 @@ class RetrievePensionsReliefsControllerISpec extends IntegrationBaseSpec with Wi
         response.json shouldBe mtdResponse
         response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request is made for a Tax Year Specific tax year" in new TysIfsTest {
@@ -59,6 +60,7 @@ class RetrievePensionsReliefsControllerISpec extends IntegrationBaseSpec with Wi
         response.json shouldBe mtdResponse
         response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
     "return error according to spec" when {
@@ -80,6 +82,7 @@ class RetrievePensionsReliefsControllerISpec extends IntegrationBaseSpec with Wi
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

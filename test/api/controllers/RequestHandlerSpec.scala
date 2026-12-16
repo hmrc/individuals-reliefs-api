@@ -65,8 +65,7 @@ class RequestHandlerSpec
 
   private val versionHeader = HeaderNames.ACCEPT -> "application/vnd.hmrc.3.0+json"
 
-  implicit val hc: HeaderCarrier   = HeaderCarrier()
-  implicit val ctx: RequestContext = RequestContext.from(mockIdGenerator, endpointLogContext)
+  implicit val hc: HeaderCarrier = HeaderCarrier()
 
   private val userDetails = UserDetails("mtdId", "Individual", Some("agentReferenceNumber"))
 
@@ -75,6 +74,7 @@ class RequestHandlerSpec
     UserRequest[AnyContent](userDetails, fakeRequest)
   }
 
+  implicit val ctx: RequestContext  = RequestContext.from(mockIdGenerator, endpointLogContext)
   implicit val appConfig: AppConfig = mockAppConfig
   private val mockService           = mock[DummyService]
 

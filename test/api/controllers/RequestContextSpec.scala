@@ -16,23 +16,35 @@
 
 package api.controllers
 
+import api.controllers.RequestContext.CorrelationIdKey
 import api.utils.{MockIdGenerator, UnitSpec}
+import play.api.mvc.RequestHeader
+import play.api.test.FakeRequest
 import uk.gov.hmrc.http.HeaderCarrier
 
 class RequestContextSpec extends UnitSpec with MockIdGenerator {
 
   private val endpointLogContext = EndpointLogContext("controllerName", "endpointName")
 
-  private implicit val hc: HeaderCarrier = HeaderCarrier()
+  private implicit val hc: HeaderCarrier      = HeaderCarrier()
+  private implicit val request: RequestHeader = FakeRequest()
 
   private val expectedCorrelationId = "1234567890"
 
   "from" should {
-    "return a RequestContext" in {
+    "return a RequestContext using a generated correlation ID when not present" in {
       MockedIdGenerator.generateCorrelationId.returns(expectedCorrelationId).anyNumberOfTimes()
 
       val result = RequestContext.from(mockIdGenerator, endpointLogContext)
       result shouldBe RequestContext(hc, expectedCorrelationId, endpointLogContext)
+    }
+
+    "return a RequestContext using the correlation ID from the request attribute when present" in {
+      val attributeCorrelationId: String      = "request-attribute-correlation-id"
+      val requestWithAttribute: RequestHeader = FakeRequest().addAttr(CorrelationIdKey, attributeCorrelationId)
+
+      val result = RequestContext.from(mockIdGenerator, endpointLogContext)(hc, requestWithAttribute)
+      result shouldBe RequestContext(hc, attributeCorrelationId, endpointLogContext)
     }
   }
 
