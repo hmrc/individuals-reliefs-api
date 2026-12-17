@@ -64,6 +64,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(mtdJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(NinoFormatError)
         }
         s"an invalid taxYear is provided" in new Test {
@@ -77,6 +78,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(mtdJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(TaxYearFormatError)
         }
         s"an invalid /giftAidPayments/totalAmount is provided" in new Test {
@@ -98,6 +100,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(requestJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq("/giftAidPayments/totalAmount"))))
         }
         s"a taxYear with range of greater than a year is provided" in new Test {
@@ -111,6 +114,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(mtdJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearRangeInvalidError)
         }
 
@@ -126,6 +130,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(mtdJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearNotSupportedError)
         }
 
@@ -140,6 +145,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
           val response: WSResponse = await(request().put(requestJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError)
         }
       }
@@ -157,6 +163,7 @@ class Def2_CreateAndAmendCharitableGivingReliefsControllerISpec extends Integrat
 
             val response: WSResponse = await(request().put(mtdJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

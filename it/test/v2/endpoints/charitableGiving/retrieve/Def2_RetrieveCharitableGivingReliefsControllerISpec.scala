@@ -93,6 +93,7 @@ class Def2_RetrieveCharitableGivingReliefsControllerISpec extends IntegrationBas
 
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
@@ -120,6 +121,7 @@ class Def2_RetrieveCharitableGivingReliefsControllerISpec extends IntegrationBas
 
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

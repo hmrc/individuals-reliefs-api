@@ -42,12 +42,10 @@ abstract class AuthorisedController(
 
   val endpointName: String
 
-  lazy val supportingAgentsAccessControlEnabled: Boolean = ConfigFeatureSwitches().supportingAgentsAccessControlEnabled
+  private lazy val supportingAgentsAccessControlEnabled: Boolean = ConfigFeatureSwitches().supportingAgentsAccessControlEnabled
 
-  lazy private val endpointAllowsSupportingAgents: Boolean = {
-    supportingAgentsAccessControlEnabled &&
-    appConfig.endpointAllowsSupportingAgents(endpointName)
-  }
+  private lazy val endpointAllowsSupportingAgents: Boolean =
+    supportingAgentsAccessControlEnabled && appConfig.endpointAllowsSupportingAgents(endpointName)
 
   def authorisedAction(nino: String): ActionBuilder[UserRequest, AnyContent] = new ActionBuilder[UserRequest, AnyContent] {
 

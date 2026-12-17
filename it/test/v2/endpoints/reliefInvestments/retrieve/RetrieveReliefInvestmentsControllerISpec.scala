@@ -95,6 +95,7 @@ class RetrieveReliefInvestmentsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

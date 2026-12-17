@@ -112,6 +112,7 @@ class AuthISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().get())
         response.status shouldBe Status.INTERNAL_SERVER_ERROR
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -129,6 +130,7 @@ class AuthISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().get())
           response.status shouldBe Status.FORBIDDEN
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
       }
@@ -143,6 +145,7 @@ class AuthISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().get())
         response.status shouldBe Status.OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -159,6 +162,7 @@ class AuthISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().get())
         response.status shouldBe Status.FORBIDDEN
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -175,6 +179,7 @@ class AuthISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().get())
         response.status shouldBe Status.FORBIDDEN
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
   }

@@ -73,6 +73,7 @@ class AmendOtherReliefsControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(allInvalidValueRequestBodyJson))
         response.status shouldBe BAD_REQUEST
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.json shouldBe Json.toJson(wrappedErrors)
       }
     }
@@ -99,6 +100,7 @@ class AmendOtherReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
@@ -134,6 +136,7 @@ class AmendOtherReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

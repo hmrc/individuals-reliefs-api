@@ -131,6 +131,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(NinoFormatError)
         }
         s"an invalid taxYear is provided" in new NonTysTest {
@@ -144,6 +145,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(TaxYearFormatError)
         }
         s"an invalid amount is provided" in new NonTysTest {
@@ -157,6 +159,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq(
             "/pensionReliefs/regularPensionContributions",
             "/pensionReliefs/oneOffPensionContributionsPaid",
@@ -176,6 +179,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearRangeInvalidError)
         }
         s"a taxYear before 2020-21 is provided" in new NonTysTest {
@@ -189,6 +193,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearNotSupportedError)
         }
         s"an empty body is provided" in new NonTysTest {
@@ -202,6 +207,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError)
         }
         s"an empty pensionReliefs object is provided" in new NonTysTest {
@@ -217,6 +223,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError.withPath("/pensionReliefs"))
         }
       }
@@ -234,6 +241,7 @@ class CreateAmendPensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
