@@ -27,7 +27,6 @@ import play.api.libs.json.JsObject
 import play.api.mvc.*
 import uk.gov.hmrc.auth.core.Enrolment
 import uk.gov.hmrc.auth.core.authorise.Predicate
-import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -185,13 +184,11 @@ class AuthorisedControllerSpec extends ControllerBaseSpec with MockAppConfig {
   }
 
   trait Test extends MockEnrolmentsAuthService with MockMtdIdLookupService with MockIdGenerator {
-    val hc: HeaderCarrier = HeaderCarrier()
-
     val correlationId: String = "test-correlation-id"
     MockedIdGenerator.generateCorrelationId.returns(correlationId).anyNumberOfTimes()
 
     class TestController extends AuthorisedController(cc) {
-      val endpointName = "test-endpoint"
+      val endpointName: String = "test-endpoint"
 
       override val authService: EnrolmentsAuthService = mockEnrolmentsAuthService
       override val lookupService: MtdIdLookupService  = mockMtdIdLookupService

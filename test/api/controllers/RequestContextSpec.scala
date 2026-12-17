@@ -40,10 +40,10 @@ class RequestContextSpec extends UnitSpec with MockIdGenerator {
     }
 
     "return a RequestContext using the correlation ID from the request attribute when present" in {
-      val attributeCorrelationId: String      = "request-attribute-correlation-id"
-      val requestWithAttribute: RequestHeader = FakeRequest().addAttr(CorrelationIdKey, attributeCorrelationId)
+      val attributeCorrelationId: String               = "request-attribute-correlation-id"
+      implicit val requestWithAttribute: RequestHeader = FakeRequest().addAttr(CorrelationIdKey, attributeCorrelationId)
 
-      val result: RequestContext = RequestContext.from(mockIdGenerator, endpointLogContext)(hc, requestWithAttribute)
+      val result: RequestContext = RequestContext.from(mockIdGenerator, endpointLogContext)
       result shouldBe RequestContext(hc, attributeCorrelationId, endpointLogContext)
     }
   }
