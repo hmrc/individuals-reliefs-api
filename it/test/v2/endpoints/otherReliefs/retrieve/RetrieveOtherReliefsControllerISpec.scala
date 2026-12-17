@@ -174,7 +174,6 @@ class RetrieveOtherReliefsControllerISpec extends IntegrationBaseSpec {
         response.json shouldBe responseBody
         response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
-        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made (TYS)" in new TysTest {
@@ -186,7 +185,6 @@ class RetrieveOtherReliefsControllerISpec extends IntegrationBaseSpec {
         response.json shouldBe responseBody
         response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
-        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
