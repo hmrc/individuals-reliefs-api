@@ -67,7 +67,7 @@ class RequestHandlerSpec
 
   implicit val hc: HeaderCarrier = HeaderCarrier()
 
-  private val userDetails = UserDetails("mtdId", "Individual", Some("agentReferenceNumber"))
+  private val userDetails: UserDetails = UserDetails("mtdId", "Individual", Some("agentReferenceNumber"))
 
   implicit val userRequest: UserRequest[AnyContent] = {
     val fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest().withHeaders(versionHeader)
