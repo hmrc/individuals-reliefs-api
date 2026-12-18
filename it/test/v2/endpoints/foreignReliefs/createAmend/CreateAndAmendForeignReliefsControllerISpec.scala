@@ -64,6 +64,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(NinoFormatError)
         }
         s"an invalid taxYear is provided" in new NonTysTest {
@@ -71,6 +72,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(TaxYearFormatError)
         }
         s"an invalid /foreignTaxCreditRelief/amount is provided" in new NonTysTest {
@@ -86,6 +88,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq("/foreignTaxCreditRelief/amount"))))
         }
         s"the country code is too short" in new NonTysTest {
@@ -105,6 +108,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(CountryCodeFormatError.copy(paths = Some(Seq("/foreignIncomeTaxCreditRelief/0/countryCode"))))
         }
         s"the country code is not a valid ISO 3166-1 alpha-3 code" in new NonTysTest {
@@ -124,6 +128,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleCountryCodeError.copy(paths = Some(Seq("/foreignIncomeTaxCreditRelief/0/countryCode"))))
         }
         s"an invalid /foreignIncomeTaxCreditRelief/foreignTaxPaid is provided" in new NonTysTest {
@@ -144,6 +149,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq("/foreignIncomeTaxCreditRelief/0/foreignTaxPaid"))))
         }
         s"an invalid /foreignIncomeTaxCreditRelief/taxableAmount is provided" in new NonTysTest {
@@ -163,6 +169,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq("/foreignIncomeTaxCreditRelief/0/taxableAmount"))))
         }
         s"an invalid /foreignTaxForFtcrNotClaimed/amount is provided" in new NonTysTest {
@@ -178,6 +185,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(ValueFormatError.copy(paths = Some(Seq("/foreignTaxForFtcrNotClaimed/amount"))))
         }
         s"a taxYear with range of greater than a year is provided" in new NonTysTest {
@@ -185,6 +193,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearRangeInvalidError)
         }
 
@@ -193,6 +202,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleTaxYearNotSupportedError)
         }
 
@@ -201,6 +211,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError)
         }
         s"a body missing mandatory fields is provided" in new NonTysTest {
@@ -210,6 +221,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError.withPath("/foreignTaxCreditRelief/amount"))
         }
       }
@@ -224,6 +236,7 @@ class CreateAndAmendForeignReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

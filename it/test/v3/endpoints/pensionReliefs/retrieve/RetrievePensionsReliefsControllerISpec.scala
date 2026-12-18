@@ -80,6 +80,7 @@ class RetrievePensionsReliefsControllerISpec extends IntegrationBaseSpec with Wi
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -105,6 +106,7 @@ class RetrievePensionsReliefsControllerISpec extends IntegrationBaseSpec with Wi
 
             val response: WSResponse = await(mtdRequest.get())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

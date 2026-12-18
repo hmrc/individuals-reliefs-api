@@ -57,6 +57,7 @@ class Def2_RetrieveReliefInvestmentsControllerISpec extends IntegrationBaseSpec 
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -79,6 +80,7 @@ class Def2_RetrieveReliefInvestmentsControllerISpec extends IntegrationBaseSpec 
 
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

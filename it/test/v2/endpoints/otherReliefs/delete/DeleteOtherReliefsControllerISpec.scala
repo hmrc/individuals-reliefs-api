@@ -67,6 +67,7 @@ class DeleteOtherReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().delete())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
@@ -89,6 +90,7 @@ class DeleteOtherReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().delete())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

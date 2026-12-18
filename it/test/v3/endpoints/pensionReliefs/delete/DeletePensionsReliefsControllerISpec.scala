@@ -108,6 +108,7 @@ class DeletePensionsReliefsControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -133,6 +134,7 @@ class DeletePensionsReliefsControllerISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(mtdRequest().delete())
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

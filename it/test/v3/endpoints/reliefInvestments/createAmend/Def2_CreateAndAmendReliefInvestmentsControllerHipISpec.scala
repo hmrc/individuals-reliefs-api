@@ -154,6 +154,7 @@ class Def2_CreateAndAmendReliefInvestmentsControllerHipISpec extends Integration
 
         val response: WSResponse = await(request().put(allInvalidValueRequestBodyJson))
         response.status shouldBe BAD_REQUEST
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.json shouldBe Json.toJson(wrappedErrors)
       }
     }
@@ -424,6 +425,7 @@ class Def2_CreateAndAmendReliefInvestmentsControllerHipISpec extends Integration
 
             val response: WSResponse = await(request().put(requestBody))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
@@ -451,6 +453,7 @@ class Def2_CreateAndAmendReliefInvestmentsControllerHipISpec extends Integration
 
             val response: WSResponse = await(request().put(Def2_requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
